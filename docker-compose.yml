@@ -1,0 +1,24 @@
+# Two app instances sharing Postgres and Redis (G1).  docker compose up --build
+x-app: &app
+  build: .
+  environment:
+    DATABASE_URL: postgres://krik:krik@db:5432/krik
+    REDIS_URL: redis://redis:6379
+    JWT_SECRET: ${JWT_SECRET:-local-dev-secret-change-me}
+    ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+    ADMIN_PASSWORD: ${ADMIN_PASSWORD:-change-me}
+    GROQ_API_KEY: ${GROQ_API_KEY:-}
+    GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+  depends_on:
+    db: { condition: service_healthy }
+    redis: { condition: service_started }
+  restart: on-failure
+services:
+  app1: { <<: *app, ports: ["3001:3000"] }
+  app2: { <<: *app, ports: ["3002:3000"] }
+  db:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: krik, POSTGRES_PASSWORD: krik, POSTGRES_DB: krik }
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U krik"], interval: 2s, retries: 20 }
+  redis:
+    image: redis:7-alpine

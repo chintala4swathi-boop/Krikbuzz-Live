@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b3d2e">
+  <title>Krikbuzz Live</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to match</a>
+  <header>
+    <h1>Krikbuzz <span>Live</span></h1>
+    <div class="who"><span id="conn" role="status">Connecting…</span><button id="authBtn">Log in</button></div>
+  </header>
+
+  <section id="board" aria-labelledby="teams">
+    <p id="teams">Loading match…</p>
+    <p id="score" aria-hidden="true">–</p>
+    <p id="meta"></p>
+    <ol id="thisOver" aria-label="This over"></ol>
+    <p id="announce" class="sr" aria-live="polite"></p>
+  </section>
+
+  <nav role="tablist" aria-label="Match sections">
+    <button role="tab" id="t-live" aria-controls="p-live" aria-selected="true">Live</button>
+    <button role="tab" id="t-card" aria-controls="p-card" aria-selected="false" tabindex="-1">Scorecard</button>
+    <button role="tab" id="t-play" aria-controls="p-play" aria-selected="false" tabindex="-1">Predict</button>
+    <button role="tab" id="t-chat" aria-controls="p-chat" aria-selected="false" tabindex="-1">Chat</button>
+    <button role="tab" id="t-ask" aria-controls="p-ask" aria-selected="false" tabindex="-1">Ask</button>
+  </nav>
+
+  <main id="main">
+    <section role="tabpanel" id="p-live" aria-labelledby="t-live">
+      <div id="summary" class="card" hidden></div>
+      <button id="pushBtn" class="ghost" hidden>Notify me of wickets</button>
+      <p class="empty" id="feedEmpty">Loading balls…</p>
+      <ul id="feed"></ul>
+    </section>
+    <section role="tabpanel" id="p-card" aria-labelledby="t-card" hidden><div id="scorecard"><p class="empty">No balls yet.</p></div></section>
+    <section role="tabpanel" id="p-play" aria-labelledby="t-play" hidden>
+      <div class="card">
+        <h2 id="predictTitle">Next over</h2>
+        <p>How many runs? 10 points if right, 3 if one bucket off.</p>
+        <div class="buckets" role="group" aria-labelledby="predictTitle">
+          <button data-bucket="0-5">0–5</button><button data-bucket="6-10">6–10</button><button data-bucket="11+">11+</button>
+        </div>
+        <p id="predictMsg" role="status"></p>
+      </div>
+      <h2>Your picks</h2><ul id="mine"><li class="empty">Log in to predict.</li></ul>
+      <h2>Leaderboard</h2><ol id="leaders"><li class="empty">Loading…</li></ol>
+    </section>
+    <section role="tabpanel" id="p-chat" aria-labelledby="t-chat" hidden>
+      <ul id="messages" aria-live="polite"><li class="empty">No messages yet. Say something!</li></ul>
+      <form id="chatForm"><label class="sr" for="chatText">Message</label><input id="chatText" maxlength="300" placeholder="Cheer for your team" autocomplete="off" required><button>Send</button></form>
+      <p id="chatMsg" role="status"></p>
+    </section>
+    <section role="tabpanel" id="p-ask" aria-labelledby="t-ask" hidden>
+      <form id="askForm"><label class="sr" for="question">Question</label><input id="question" maxlength="200" placeholder="Who is the top scorer?" autocomplete="off" required><button type="button" id="mic" aria-label="Ask by voice" hidden>🎤</button><button>Ask</button></form>
+      <div class="chips"><button>Who is the top scorer?</button><button>What happened in the last over?</button><button>Who has the most wickets?</button></div>
+      <ul id="answers" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <dialog id="authDialog" aria-labelledby="authTitle">
+    <form id="authForm">
+      <h2 id="authTitle">Log in</h2>
+      <label id="nameRow" hidden>Name<input name="name" maxlength="40" autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Password<input name="password" type="password" minlength="6" required autocomplete="current-password"></label>
+      <p id="authMsg" role="alert"></p>
+      <button>Continue</button>
+      <button type="button" class="ghost" id="authSwitch">New here? Sign up</button>
+      <button type="button" class="ghost" id="authClose">Close</button>
+    </form>
+  </dialog>
+  <noscript>Krikbuzz Live needs JavaScript.</noscript>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
